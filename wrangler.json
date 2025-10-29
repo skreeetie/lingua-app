@@ -16,6 +16,20 @@
   "placement": {
     "mode": "smart"
   },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHAT_DO",
+        "class_name": "ChatDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": ["ChatDO"]
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

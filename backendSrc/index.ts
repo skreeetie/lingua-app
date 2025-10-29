@@ -5,16 +5,19 @@ import type {
   D1Database,
   ExecutionContext,
   Request,
+  DurableObjectNamespace,
 } from "@cloudflare/workers-types";
+import { ChatDO } from "./apps/chat/chat";
 
 export type Env = {
   DB: D1Database;
   ASSETS: Fetcher;
+  CHAT_DO: DurableObjectNamespace;
 };
 
 function handleCors(request: Request) {
   const headers = {
-    "Access-Control-Allow-Origin": "https://lingua-app-psi.vercel.app", // http://localhost:5173 - для дев-сервера при разработке, перед деплоем на продакшн поменять на https://lingua-app-psi.vercel.app
+    "Access-Control-Allow-Origin": "http://localhost:5173", // http://localhost:5173 - для дев-сервера при разработке, перед деплоем на продакшн поменять на https://lingua-app-psi.vercel.app
     "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
   };
@@ -30,6 +33,8 @@ function handleCors(request: Request) {
 registerAllRoutes(router);
 // Static assets fallback
 router.all("*", (request: Request, env: Env) => env.ASSETS.fetch(request));
+
+export { ChatDO };
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {

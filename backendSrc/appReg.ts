@@ -9,6 +9,7 @@ import registerCoursesRoutes from "./apps/courses/urls";
 import registerModulesRoutes from "./apps/modules/urls";
 import registerLessonsRoutes from "./apps/lessons/urls";
 import registerListeningRoutes from "./apps/listening/urls";
+import registerChatRoutes from "./apps/chat/urls";
 
 export function registerAllRoutes(router: RouterType) {
   registerSwaggerRoutes(router);
@@ -21,4 +22,5 @@ export function registerAllRoutes(router: RouterType) {
   registerModulesRoutes(router);
   registerLessonsRoutes(router);
   registerListeningRoutes(router);
+  registerChatRoutes(router);
 }
